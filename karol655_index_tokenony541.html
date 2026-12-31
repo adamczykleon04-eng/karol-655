@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Karol_655 | Profile</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:#050505;color:white;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:25px 15px;overflow-x:hidden}
+.background{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#050505}
+.background video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.background::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.78)),radial-gradient(circle at 20% 30%,#35105b55,transparent 40%),radial-gradient(circle at 80% 75%,#17104c55,transparent 40%)}
+.profile{position:relative;width:100%;max-width:630px;padding:55px 25px 35px;text-align:center;background:rgba(15,15,15,.88);border:1px solid #252525;border-radius:35px;box-shadow:0 0 60px #000;backdrop-filter:blur(8px);animation:appear 1s ease}
+@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.avatar{width:190px;height:190px;border-radius:50%;object-fit:cover;border:3px solid #333;box-shadow:0 0 30px #5120b755;margin-bottom:25px}
+.username{font-size:clamp(35px,8vw,65px);color:#4510e8;overflow-wrap:anywhere;text-shadow:0 0 20px #4510e855;margin-bottom:25px}
+.bio{font-size:clamp(17px,4vw,24px);line-height:1.6;color:#eee}
+.location{margin-top:35px;font-size:19px;color:#ddd}
+.status{margin-top:35px;padding:20px;background:#141414;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:12px}
+.status-dot{width:11px;height:11px;background:#888;border-radius:50%;flex:0 0 11px;box-shadow:0 0 10px currentColor}
+.status-dot.online{background:#23a559;color:#23a559}
+.status-dot.idle{background:#f0b232;color:#f0b232}
+.status-dot.dnd{background:#f23f43;color:#f23f43}
+.status-dot.offline{background:#80848e;color:#80848e}
+.status-dot.unknown{background:#888;color:#888}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-top:30px}
+.social-button{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:15px 25px;background:#191919;border:1px solid #292929;border-radius:15px;color:white;text-decoration:none;font-size:17px;font-family:inherit;cursor:pointer;transition:.3s}
+.social-button:hover,.music-button:hover{background:#32116b;border-color:#6530d9;transform:translateY(-3px);box-shadow:0 0 20px #6520cc55}
+.music-player{margin-top:30px;padding:20px;background:#141414;border:1px solid #292929;border-radius:20px;text-align:left}
+.music-heading{text-align:center;color:#eee;font-size:18px;margin-bottom:7px}
+.track-name{text-align:center;color:#aaa;font-size:14px;margin-bottom:18px}
+.music-controls{display:flex;justify-content:center;align-items:center;gap:12px}
+.music-button{border:1px solid #333;border-radius:12px;background:#191919;color:white;padding:12px 20px;font-size:15px;cursor:pointer;transition:.3s}
+.volume-row{display:flex;align-items:center;gap:12px;margin-top:17px;color:#aaa;font-size:13px}
+.volume-row input{flex:1;accent-color:#7544e8}
+.music-error{display:none;color:#e6a0a0;font-size:12px;text-align:center;margin-top:12px}
+.views{margin-top:40px;text-align:left;color:#aaa;font-size:18px}
+.footer{margin-top:30px;font-size:12px;color:#555}
+.snowflake{position:fixed;top:-30px;color:white;opacity:.7;pointer-events:none;z-index:10;animation:snow linear forwards}
+@keyframes snow{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+@media(max-width:400px){.profile{padding:40px 18px 30px}.avatar{width:155px;height:155px}}
+@media(prefers-reduced-motion:reduce){.profile{animation:none}.snowflake{display:none}}
+</style>
+</head>
+<body>
+<div class="background" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="metadata">
+    <source src="background.mp4" type="video/mp4">
+  </video>
+</div>
+
+<main class="profile">
+<img class="avatar" src="https://static.wikia.nocookie.net/muc/images/a/a3/Roman_Bellic.jpg/revision/latest/scale-to-width-down/284?cb=20181208164108" alt="Roman Bellic">
+<h1 class="username">Karol_655</h1>
+<p class="bio">Hej! 👋<br>Tutaj tokenony541. Jestem developerem botów Discord (głównie Python) i lubię grać w gry. 🎮</p>
+<div class="location">📍 Poland</div>
+<div class="status" aria-live="polite"><span class="status-dot unknown" id="discordStatusDot"></span><span id="discordStatusText">Łączenie z Discordem...</span></div>
+
+<section class="music-player" aria-label="Odtwarzacz muzyki">
+<h2 class="music-heading">🎧 Odtwarzacz muzyki</h2>
+<p class="track-name">Moja muzyka · MP3</p>
+<audio id="music" src="music.mp3" preload="metadata" loop></audio>
+<div class="music-controls">
+<button class="music-button" id="playButton" type="button">▶ Odtwórz</button>
+<button class="music-button" id="stopButton" type="button">■ Stop</button>
+</div>
+<label class="volume-row" for="volume">🔊 Głośność<input id="volume" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+<p class="music-error" id="musicError">Nie można odtworzyć pliku. Sprawdź, czy music.mp3 jest obok index.html.</p>
+</section>
+
+<div class="socials">
+<button class="social-button" id="discordButton" type="button">💬 Discord</button>
+<a class="social-button" href="https://open.spotify.com/playlist/6YWIrWIlaNviveo7POqoKQ?si=FG12R7CzQQKZafbgbbP-mg&amp;utm_source=copy-link&amp;sci=spotify%3Acard-config%3A1zvlWqjzQ06AAwzJFYqD1i" target="_blank" rel="noopener noreferrer">🎵 Spotify</a>
+</div>
+<div class="views">👁 <span id="views">0</span> wyświetleń</div>
+<div class="footer">© 2026 Karol_655</div>
+</main>
+<script>
+// Automatyczny status Discord przez Lanyard API.
+// Wpisz tutaj swoje ID użytkownika Discord (nie nick ani nazwę użytkownika).
+const DISCORD_USER_ID = "771733826757328906";
+const discordStatusText = document.getElementById("discordStatusText");
+const discordStatusDot = document.getElementById("discordStatusDot");
+
+function showDiscordStatus(status) {
+ const labels = {
+  online: "🟢 Online",
+  idle: "🌙 Zaraz wracam",
+  dnd: "🔴 Nie przeszkadzać",
+  offline: "⚫ Offline"
+ };
+ const value = labels[status] ? status : "offline";
+ discordStatusText.textContent = labels[value];
+ discordStatusDot.className = "status-dot " + value;
+}
+
+async function updateDiscordStatus() {
+ if (!/^\d{17,20}$/.test(DISCORD_USER_ID)) {
+  discordStatusText.textContent = "⚙️ Skonfiguruj Discord ID";
+  discordStatusDot.className = "status-dot unknown";
+  return;
+ }
+ try {
+  const response = await fetch("https://api.lanyard.rest/v1/users/" + DISCORD_USER_ID, {cache: "no-store"});
+  if (!response.ok) throw new Error("API error");
+  const result = await response.json();
+  if (!result.success || !result.data) throw new Error("User not available");
+  showDiscordStatus(result.data.discord_status);
+ } catch (error) {
+  discordStatusText.textContent = "⚫ Status niedostępny";
+  discordStatusDot.className = "status-dot unknown";
+ }
+}
+
+updateDiscordStatus();
+setInterval(updateDiscordStatus, 30000);
+
+function createSnow(){
+ const snow=document.createElement("div");snow.className="snowflake";snow.textContent="❄";
+ snow.style.left=Math.random()*100+"vw";snow.style.fontSize=(12+Math.random()*15)+"px";
+ snow.style.animationDuration=(5+Math.random()*8)+"s";document.body.appendChild(snow);
+ setTimeout(()=>snow.remove(),14000);
+}
+setInterval(createSnow,350);
+document.getElementById("discordButton").addEventListener("click",async function(){
+ const button=this;
+ try{await navigator.clipboard.writeText("Karol_655");button.textContent="✅ Skopiowano nick!";}
+ catch(error){
+  const input=document.createElement("textarea");input.value="Karol_655";
+  document.body.appendChild(input);input.select();const copied=document.execCommand("copy");input.remove();
+  button.textContent=copied?"✅ Skopiowano nick!":"❌ Nie udało się skopiować";
+ }
+ setTimeout(()=>button.textContent="💬 Discord",2000);
+});
+const music=document.getElementById("music");
+const playButton=document.getElementById("playButton");
+const stopButton=document.getElementById("stopButton");
+const volume=document.getElementById("volume");
+const musicError=document.getElementById("musicError");
+music.volume=Number(volume.value);
+playButton.addEventListener("click",async()=>{
+ if(music.paused){try{await music.play();musicError.style.display="none";}catch(error){musicError.style.display="block";}}
+ else{music.pause();}
+});
+stopButton.addEventListener("click",()=>{music.pause();music.currentTime=0;});
+music.addEventListener("play",()=>playButton.textContent="⏸ Pauza");
+music.addEventListener("pause",()=>playButton.textContent="▶ Odtwórz");
+music.addEventListener("error",()=>musicError.style.display="block");
+volume.addEventListener("input",()=>music.volume=Number(volume.value));
+let views=Number(localStorage.getItem("karol_views")||0);
+views++;localStorage.setItem("karol_views",views);
+document.getElementById("views").textContent=views;
+</script>
+</body>
+</html>
